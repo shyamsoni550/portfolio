@@ -5,10 +5,9 @@ const roles = [
     period: "Oct 2025 — Present",
     points: [
       "Built Python and Tkinter tools adopted by three departments, reducing manual data entry by about 30%.",
-      "Created Matplotlib dashboards in place of static engineering reports, shortening review cycles by two days.",
       "Redesigned the Certifications and About Us pages in WordPress, reducing manual content update time by 50%.",
     ],
-    tags: ["Python", "Tkinter", "Matplotlib", "WordPress", "Elementor"],
+    tags: ["Python", "Tkinter", "WordPress", "Elementor"],
   },
   {
     title: "Project Trainee",

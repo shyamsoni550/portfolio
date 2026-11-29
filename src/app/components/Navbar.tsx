@@ -9,7 +9,7 @@ const links = [
   ["experience", "Experience"],
   ["projects", "Projects"],
   ["education", "Education"],
-  ["certifications", "Credentials"],
+  ["certifications", "certifications"],
   ["contact", "Contact"],
 ] as const;
 
@@ -29,7 +29,7 @@ const Navbar = () => {
         </div>
         <button type="button" aria-expanded={isMenuOpen} aria-controls="mobile-navigation" aria-label={isMenuOpen ? "Close menu" : "Open menu"} onClick={() => setIsMenuOpen(!isMenuOpen)} className="rounded-md border border-white/15 px-3 py-2 text-sm text-[#f3f1e9] lg:hidden">{isMenuOpen ? "Close" : "Menu"}</button>
       </div>
-      {isMenuOpen && <div id="mobile-navigation" className="border-t border-white/10 px-5 py-3 sm:px-8 lg:hidden"><div className="mx-auto grid max-w-6xl grid-cols-2 gap-1">{links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setIsMenuOpen(false)} className="rounded px-3 py-3 text-sm text-[#b8c5c2] hover:bg-white/5 hover:text-[#b9e2d5]">{label}</a>)}<a href="/resume/vaya_shyam_resume.pdf" download onClick={() => setIsMenuOpen(false)} className="px-3 py-3 text-sm text-[#b9e2d5]">Download Resume ↓</a></div></div>}
+      {isMenuOpen && <div id="mobile-navigation" className="border-t border-white/10 px-5 py-3 sm:px-8 lg:hidden"><div className="mx-auto grid max-w-6xl grid-cols-2 gap-1">{links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setIsMenuOpen(false)} className="rounded px-3 py-3 text-sm text-[#b8c5c2] hover:bg-white/5 hover:text-[#b9e2d5]">{label}</a>)}<a href="/resume/vaya_shyam_resume.pdf" download onClick={() => setIsMenuOpen(false)} className="px-3 py-3 text-sm text-[#b9e2d5]">Download Resume </a></div></div>}
     </nav>
   );
 };
