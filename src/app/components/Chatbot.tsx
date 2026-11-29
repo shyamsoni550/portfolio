@@ -15,7 +15,7 @@ export default function Chatbot() {
     {
       id: '1',
       role: 'assistant',
-      content: "Hello and welcome to Vaya Shyam's portfolio website! How can I help you get to know Vaya Shyam better today?",
+      content: "Hi! I can answer questions about Vaya Shyam's experience, skills, and projects, including India Pincode Lookup and Tide Tracker. What would you like to know?",
     },
   ]);
   const [input, setInput] = useState('');
@@ -98,7 +98,7 @@ export default function Chatbot() {
                 <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                 Chat Assistant
               </h3>
-              <p className="text-blue-100 text-xs mt-1">Ask me anything about this portfolio</p>
+              <p className="text-blue-100 text-xs mt-1">Ask about skills, experience, or projects</p>
             </div>
 
             {/* Messages Container */}

@@ -13,7 +13,7 @@ import Chatbot from './components/Chatbot';
 
 export default function Home() {
   return (
-    <main className="bg-slate-900 min-h-screen">
+    <main className="min-h-screen bg-[#101719]">
       <Navbar />
       <Header />
       <About />

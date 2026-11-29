@@ -1,80 +1,35 @@
-import React from 'react';
+const roles = [
+  {
+    title: "Software Engineer",
+    company: "Vishwas Integrated Marine Group",
+    period: "Oct 2025 — Present",
+    points: [
+      "Built Python and Tkinter tools adopted by three departments, reducing manual data entry by about 30%.",
+      "Created Matplotlib dashboards in place of static engineering reports, shortening review cycles by two days.",
+      "Redesigned the Certifications and About Us pages in WordPress, reducing manual content update time by 50%.",
+    ],
+    tags: ["Python", "Tkinter", "Matplotlib", "WordPress", "Elementor"],
+  },
+  {
+    title: "Project Trainee",
+    company: "Einfochips Private Limited",
+    period: "Jan 2025 — Jun 2025",
+    points: [
+      "Delivered four client web projects using PHP and WordPress within Agile sprints.",
+      "Reduced front-end bug backlog by 40% with JavaScript-driven improvements across three client sites.",
+      "Shipped sprint work on schedule through daily standups and structured code reviews.",
+    ],
+    tags: ["PHP", "WordPress", "JavaScript", "Agile", "Code review"],
+  },
+];
 
-const Experience: React.FC = () => {
-  const roles = [
-    {
-      title: 'Software Engineer',
-      company: 'Vishwas Integrated Marine Group',
-      period: 'Oct 2025 - Present',
-      points: [
-        "Redesigned and deployed the company website's Certifications and About-Us pages using WordPress and Elementor, improving content clarity and reducing manual update time by 50%.",
-        'Engineered Python/Tkinter GUI tools adopted across 3 departments, reducing manual data entry time by about 30%.',
-        'Built interactive engineering dashboards with Matplotlib, replacing static reports and cutting review cycles by 2 days.',
-      ],
-      tags: ['WordPress', 'Elementor', 'Python', 'Tkinter', 'Matplotlib', 'Dashboards'],
-    },
-    {
-      title: 'Project Trainee',
-      company: 'Einfochips Private Limited',
-      period: 'Jan 2025 - Jun 2025',
-      points: [
-        'Delivered 4+ client web projects using PHP and WordPress in a full production environment within Agile sprints.',
-        'Reduced front-end bug backlog by 40% by introducing JavaScript-driven interactivity across 3 client sites.',
-        'Shipped features on time across 2 consecutive sprints through daily standups and structured code reviews.',
-      ],
-      tags: ['PHP', 'WordPress', 'JavaScript', 'Agile/Scrum', 'Code Reviews'],
-    },
-  ];
-
-  return (
-    <section id="experience" className="bg-slate-950 py-20 px-4 relative overflow-hidden">
-      <div className="max-w-5xl mx-auto relative z-10">
-        <div className="text-center mb-14">
-          <p className="text-[50px] font-medium uppercase tracking-[0.03em] text-[#57ccca]">Experience</p>
-          <h1 className="mt-[6px] text-[clamp(32px,5vw,48px)] font-extrabold text-[#f8fafc]">Professional impact</h1>
-          <p className="mx-auto mt-4 max-w-[520px] text-[18px] leading-[1.6] text-[#e2e5e9]">
-             measurable outcomes and production responsibilities.
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          {roles.map((role) => (
-            <article
-              key={`${role.company}-${role.title}`}
-              className="rounded-2xl border border-cyan-300/20 bg-slate-900/80 p-7 md:p-9 shadow-2xl shadow-slate-950/30"
-            >
-              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 className="text-2xl font-black text-white">{role.title}</h3>
-                  <p className="mt-2 text-lg font-semibold text-cyan-300">{role.company}</p>
-                </div>
-                <div className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-bold text-slate-200">
-                  {role.period}
-                </div>
-              </div>
-
-              <ul className="mt-8 grid gap-4">
-                {role.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-slate-300">
-                    <span className="mt-2 h-2 w-2 flex-none rounded-full bg-cyan-300" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap gap-2">
-                {role.tags.map((item) => (
-                  <span key={item} className="rounded-full bg-slate-800 px-3 py-2 text-sm font-medium text-slate-300">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const Experience = () => (
+  <section id="experience" className="section-pad scroll-mt-20 bg-[#151e1c]">
+    <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <div className="mb-10"><p className="section-kicker">Experience / In production</p><h2 className="section-title">Software delivered at work</h2></div>
+      <div className="space-y-10">{roles.map((role) => <article key={role.company} className="grid gap-5 border-t border-white/15 pt-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12"><div><p className="font-mono text-xs text-[#8f9d99]">{role.period}</p><h3 className="mt-2 text-xl font-medium text-[#f3f1e9]">{role.title}</h3><p className="mt-1 text-sm text-[#b9e2d5]">{role.company}</p></div><div><ul className="space-y-3 text-sm leading-6 text-[#b8c5c2]">{role.points.map((point) => <li key={point} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#7bc8b4]" />{point}</li>)}</ul><ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-[#8f9d99]">{role.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></div></article>)}</div>
+    </div>
+  </section>
+);
 
 export default Experience;

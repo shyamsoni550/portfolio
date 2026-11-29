@@ -1,125 +1,58 @@
-import Image from 'next/image';
-import React from 'react';
+import Image from "next/image";
 
-const Projects: React.FC = () => {
-  const projects = [
-    {
-      title: 'CommentPulse',
-      description:
-        'AI-powered SaaS product built from zero to live in under 6 months, with sentiment analysis, issue detection, Channel Health Score, content gap identification, PDF reporting, AI chat on live comment data, and a subscription-ready dashboard.',
-      tech: ['Flask', 'Python', 'React.js', 'SQL', 'Vercel', 'Generative AI',"chatbot Support"],
-      github: 'https://github.com/shyamsoni550/commentpulse',
-      demo: 'https://commentpulse-nine.vercel.app/',
-      badge: 'AI SaaS product',
-      image: '/images/commentpulse.png',
-    },
-    {
-      title: 'UserHub',
-      description:
-        'Production-ready authentication system with 7 REST API endpoints for registration, JWT login, email verification, and password reset secured with bcryptjs.',
-      tech: ['Next.js 15', 'TypeScript', 'MongoDB', 'JWT', 'Nodemailer'],
-      github: 'https://github.com/shyamsoni550/userhub-auth-nextjs',
-      demo: 'https://userhub-auth-nextjs.vercel.app/',
-      badge: 'Auth system',
-      image: '/images/userhub.png',
-    },
-    {
-      title: 'Tide Information App',
-      description:
-        'Real-time tide prediction app using the World Tides API, with local storage caching that reduced repeat API calls by 60%.',
-      tech: ['React.js', 'Vite', 'REST API', 'Local Storage'],
-      github: 'https://github.com/shyamsoni550/tide-app',
-      demo: 'https://tide-app-two.vercel.app/',
-      badge: 'API integration',
-      image: '/images/Tide-app.png',
-    },
-  ];
+const projects = [
+  {
+    title: "India Pincode Lookup",
+    description: "A two-way postal search: look up post offices by six-digit pincode or find pincodes by office name and district. FastAPI validates upstream postal data; the React interface handles search, loading, empty, and error states.",
+    tech: ["Python", "FastAPI", "Pydantic", "React", "Vite", "Tailwind CSS"],
+    github: "https://github.com/shyamsoni550/03_Pincode_lookup",
+    demo: "https://frontend-sandy-one-92.vercel.app/",
+    outcome: "Two-way search · bulk lookup up to 20 codes",
+    image: "/images/pincode-lookup.png",
+  },
+  {
+    title: "UserHub",
+    description: "Authentication service covering registration, JWT login, email verification, and password resets, with expiring tokens and bcrypt password hashing.",
+    tech: ["Next.js", "TypeScript", "MongoDB", "JWT", "Nodemailer"],
+    github: "https://github.com/shyamsoni550/userhub-auth-nextjs",
+    demo: "https://userhub-auth-nextjs.vercel.app/",
+    outcome: "7 REST API endpoints",
+    image: "/images/userhub.png",
+  },
+  {
+    title: "Tide Information App",
+    description: "A tide forecast interface using the World Tides API. Local storage caching keeps recent results available and reduces repeat API requests.",
+    tech: ["React", "Vite", "REST API", "Local Storage"],
+    github: "https://github.com/shyamsoni550/tide-app",
+    demo: "https://tide-app-two.vercel.app/",
+    outcome: "60% fewer repeat API calls",
+    image: "/images/Tide-app.png",
+  },
+];
 
-  return (
-    <section id="projects" className="relative overflow-hidden bg-slate-950 py-20 px-4">
-      <div className="pointer-events-none absolute -top-16 left-0 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-16 right-0 h-72 w-72 rounded-full bg-indigo-400/10 blur-3xl" />
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className="mb-14 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-[40px] font-medium uppercase tracking-[0.01em] text-[#57ccca]">Projects</p>
-            <h2 className="mt-[6px] text-[clamp(32px,5vw,48px)] font-extrabold text-[#f8fafc]">Take a look at my Best projects</h2>
-          </div>
-          <p className="mx-auto max-w-[520px] text-[20px] leading-[1.6] text-[#f4f5f7] md:mx-0">
-            A mix of live products, production automation, and personal projects, showcasing my expertise in full-stack development and API-driven builds with measurable outcomes.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              className="group relative flex min-h-[620px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl shadow-slate-950/30 transition duration-500 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-slate-900/95"
-            >
-              <div className="absolute inset-x-6 -top-10 h-24 rounded-b-[36px] bg-gradient-to-b from-cyan-400/10 to-transparent blur-2xl opacity-80" />
-              <div className="relative z-10 mb-6 overflow-hidden rounded-[28px] border border-white/10 bg-slate-950 shadow-inner shadow-slate-950/20">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} project screenshot`}
-                  width={1200}
-                  height={675}
-                  className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="relative z-10 mb-5 flex flex-wrap items-center gap-3">
-                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-200">
-                  {project.badge}
-                </span>
-                <span className="rounded-full bg-slate-800/90 px-3 py-1 text-xs font-medium text-slate-300">
-                  {project.tech.length} tech tools
-                </span>
-              </div>
-              <div className="relative z-10 flex-1">
-                <h3 className="text-2xl font-black text-white">{project.title}</h3>
-                <p className="mt-4 leading-7 text-slate-400 transition-colors duration-300 group-hover:text-slate-300">
-                  {project.description}
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.tech.map((tech) => (
-                  <span key={tech} className="rounded-full bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <div className="relative z-10 mt-8 flex flex-wrap gap-3">
-                {project.demo ? (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex rounded-[14px] bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
-                  >
-                    Live Demo
-                  </a>
-                ) : (
-                  <span className="inline-flex rounded-[14px] border border-slate-700 px-5 py-3 text-sm font-bold text-slate-400">
-                    Internal build
-                  </span>
-                )}
-
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex rounded-[14px] border border-slate-600 px-5 py-3 text-sm font-bold text-white transition hover:border-cyan-300 hover:text-cyan-100"
-                  >
-                    GitHub
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+const Projects = () => (
+  <section id="projects" className="section-pad scroll-mt-20 bg-[#101719]">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mb-10 grid gap-4 md:grid-cols-[1fr_0.65fr] md:items-end">
+        <div><p className="section-kicker">Selected work / 03</p><h2 className="section-title">Products built to solve real problems</h2></div>
+        <p className="max-w-lg text-base leading-7 text-[#b8c5c2]">From user-facing SaaS to auth flows and API integrations. Each project includes a live build and code to inspect.</p>
       </div>
-    </section>
-  );
-};
+      <div className="grid gap-5 lg:grid-cols-3">
+        {projects.map((project, index) => (
+          <article key={project.title} className="group flex flex-col border border-white/10 bg-[#151e1c] transition-colors hover:border-white/20">
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#0c1110]"><Image src={project.image} alt={`${project.title} interface`} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.02]" /><span className="absolute left-3 top-3 bg-[#101719]/90 px-2 py-1 font-mono text-[11px] text-[#b9e2d5]">0{index + 1} / CASE STUDY</span></div>
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <p className="font-mono text-xs text-[#7bc8b4]">{project.outcome}</p>
+              <h3 className="mt-3 text-2xl font-medium tracking-tight text-[#f3f1e9]">{project.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-6 text-[#b8c5c2]">{project.description}</p>
+              <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2 border-t border-white/10 pt-4 font-mono text-xs text-[#8f9d99]">{project.tech.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+              <div className="mt-5 flex gap-4 text-sm">{project.demo ? <a href={project.demo} target="_blank" rel="noopener noreferrer" className="text-[#b9e2d5] hover:text-white">Live project ↗</a> : <span className="text-[#8f9d99]">Live URL not listed</span>}<a href={project.github} target="_blank" rel="noopener noreferrer" className="text-[#b8c5c2] hover:text-white">Source code ↗</a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;

@@ -4,27 +4,21 @@ const resumeContext = `
 Vaya Shyam resume facts:
 - Name: Vaya Shyam
 - Email: vayashyam550@gmail.com
-- Phone: +91 7016445196
+- Phone: +917016445196
+- Location: Jamnagar, India.
 - GitHub: github.com/shyamsoni550
-- LinkedIn: linkedin.com/in/vaya-shyam
-- Professional summary: Full-Stack Developer (MERN Stack) with 1+ year of end-to-end software development experience in SaaS product development, REST API design, and CI/CD deployment. Sole founder and developer of CommentPulse, a live AI-powered SaaS product built with React.js, Flask, Python, and MongoDB. Proficient in WordPress and Elementor for production CMS deployments. Seeking remote-first or high-growth roles where full-stack versatility, product ownership, and fast iteration drive impact.
-- Current role: Software Engineer at Vishwas Integrated Marine Group, Oct 2025 - Present.
-- Vishwas work: Redesigned and deployed Certifications and About-Us pages using WordPress and Elementor, improving content clarity and reducing manual update time by 50%. Engineered Python/Tkinter GUI tools adopted across 3 departments, reducing manual data entry time by about 30%. Built interactive engineering dashboards with Matplotlib, replacing static reports and cutting review cycles by 2 days.
-- Previous role: Project Trainee at Einfochips Private Limited, Jan 2025 - Jun 2025.
-- Einfochips work: Delivered 4+ client web projects using PHP and WordPress in Agile sprints. Reduced front-end bug backlog by 40% with JavaScript-driven interactivity across 3 client sites. Shipped features on time across 2 consecutive sprints through daily standups and structured code reviews.
-- Project: CommentPulse. AI-powered SaaS built with Flask, Python, React.js, MongoDB, and Vercel. Designed, built, and shipped from zero to live in under 6 months. Includes sentiment analysis, issue detection, Channel Health Score, content gap identification across YouTube comments, PDF report generation, AI chat on live comment data, and a subscription-ready dashboard.
-- Project: UserHub. Built with Next.js 15, TypeScript, MongoDB, JWT, and Nodemailer. Production-ready auth system with 7 REST API endpoints: registration, JWT login, email verification, and password reset secured with bcryptjs. Integrated Nodemailer and Mailtrap SMTP with token expiry.
-- Project: Engineering Dashboards. Built interactive engineering dashboards with Python and Matplotlib, replacing static reports and cutting review cycles by 2 days.
-- Project: Department GUI Automation. Built Python/Tkinter GUI tools adopted across 3 departments, reducing repetitive manual data entry time by about 30%.
-- Project: Tide Information App. Built with React.js, Vite, and REST API integration. Real-time tide prediction app using World Tides API, with Local Storage caching that cut repeat API calls by 60%.
-- Frontend skills: React.js, Next.js 15, TypeScript, JavaScript ES6+, HTML5, CSS3, Tailwind CSS, Vite, Responsive Design.
-- Backend skills: Node.js, Express.js, Flask, Python, REST API Design & Integration, JWT, bcryptjs, Nodemailer.
-- Database skills: MongoDB, MongoDB Atlas, MySQL, Mongoose ODM.
-- CMS and UI skills: WordPress, Elementor, PHP.
-- DevOps and tools: Git, GitHub, CI/CD, Vercel, Render, Postman, VS Code, Agile/Scrum.
-- Data and AI: Pandas, NumPy, Matplotlib, Tkinter, SaaS Product Development, Generative AI.
-- Education: B.Tech in Computer Engineering, Aditya Silver Oak Institute of Technology, Ahmedabad, 2021 - 2025, CGPA 8.22/10.
-- Certifications: JavaScript ES6+ from Udemy, Apr 2025. Generative AI Fundamentals from Oracle, Jul 2024.
+- LinkedIn: linkedin.com/in/vayashyam
+- Summary: Software Engineer with 1+ year of experience building Python backend services, REST APIs, and full-stack web apps with FastAPI, React, Next.js, and PostgreSQL. Experienced in real-time data systems, multithreading, and socket communication. Seeking Backend or Full-Stack Software Engineer roles.
+- Current role: Software Engineer at Vishwas Integrated Marine Group, October 2025 to present, Jamnagar, India. Built a unified Python/Tkinter app integrating NMEA, VDR, VHF recording, and AIS tracking with multi-location data storage. Resolved UI freezes and race conditions using queue-based multithreading.
+- Previous role: Project Trainee at Einfochips Private Limited, January 2025 to June 2025, Ahmedabad, India. Designed RESTful APIs and tested them with Postman. Optimized API performance, reducing response time by 20%.
+- Project: India Pincode Lookup, October 2026 to present. Full-stack pincode and post-office search app built with FastAPI, React, Pydantic, and Tailwind CSS. Integrated an external postal API through the FastAPI backend with Pydantic validation of requests and upstream responses. Added shareable search URLs and loading, empty, and error states in the React UI.
+- Project: Tide Tracker, September 2025 to October 2025. Coastal dashboard built with React, Supabase, and the Open-Meteo API, showing tide, wave, and weather data with 3-day forecasts and activity guidance. Added Supabase email authentication and per-user saved locations secured by Row Level Security.
+- Frontend skills: React, Tailwind CSS, HTML, and CSS.
+- Backend skills: FastAPI, REST APIs, and Pydantic.
+- Languages: Python, JavaScript, and TypeScript.
+- Database: Supabase and MongoDB.
+- DevOps and tools: Git, Docker, Postman, and Linux.
+- Education: B.Tech in Computer Engineering, Aditya Silver Oak Institute of Technology, Ahmedabad, 2021 to 2025, CGPA 8.22/10.
 `;
 
 // Groq API call function
@@ -41,15 +35,15 @@ Answer respectfully and professionally. Speak about Vaya Shyam in third person, 
 
 Allowed topics:
 - Vaya Shyam's professional summary
-- Skills, tech stack, tools, CMS, AI/data experience
+- Skills, tech stack, tools, and backend/full-stack experience
 - Work experience and achievements
-- Projects: CommentPulse, UserHub, Engineering Dashboards, Department GUI Automation, Tide Information App
-- Education and certifications
+- Projects: India Pincode Lookup and Tide Tracker
+- Education
 - Contact details from the resume
 - This portfolio website
 
 If the user asks unrelated questions, reply exactly:
-"Sorry, I can only answer questions about Vaya Shyam's portfolio and resume. Please ask me about his skills, experience, projects, education, certifications, or contact details."
+"Sorry, I can only answer questions about Vaya Shyam's portfolio and resume. Please ask me about his skills, experience, projects, education, or contact details."
 
 ${resumeContext}`,
   };
@@ -67,7 +61,7 @@ ${resumeContext}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [systemMessage, ...messages],
         temperature: 0.35,
         max_tokens: 500,
@@ -76,7 +70,8 @@ ${resumeContext}`,
   );
 
   if (!response.ok) {
-    throw new Error(`Groq API error: ${response.status}`);
+    const details = await response.text();
+    throw new Error(`Groq API error ${response.status}: ${details}`);
   }
 
   const data = await response.json();

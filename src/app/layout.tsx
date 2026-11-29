@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   // viewport: "width=device-width, initial-scale=1.0",
-  title: "Vaya Shyam | Full-Stack Devloper",
+  title: "Vaya Shyam | Full-Stack Developer",
   description:
-    "Portfolio of Vaya Shyam, a MERN full-stack developer with SaaS, REST API, CI/CD, WordPress, and AI product experience.",
+    "Portfolio of Vaya Shyam, a full-stack developer building SaaS products, REST APIs, and Python automation tools.",
 };
 
 export default function RootLayout({
@@ -26,11 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
