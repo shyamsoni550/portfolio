@@ -32,7 +32,7 @@ const Contact = () => {
   const labelClass = "mb-2 block text-sm text-[#b8c5c2]";
 
   return (
-    <section id="contact" className="section-pad scroll-mt-20 bg-[#101719]">
+    <section id="contact" className="section-pad scroll-mt-20 bg-[#101719] pb-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div><p className="section-kicker">Contact</p><h2 className="section-title">Have a useful problem to solve?</h2><p className="mt-4 max-w-md leading-7 text-[#b8c5c2]">I’m open to full-stack roles, SaaS product work, and production web projects.</p><div className="mt-7 space-y-3 text-sm"><a href="mailto:vayashyam550@gmail.com" className="block text-[#b9e2d5] hover:text-white">vayashyam550@gmail.com ↗</a><a href="tel:+917016445196" className="block text-[#b8c5c2] hover:text-white">+91 7016445196</a></div></div>
         <form onSubmit={handleSubmit} className="space-y-5 border border-white/10 bg-[#151e1c] p-5 sm:p-7">

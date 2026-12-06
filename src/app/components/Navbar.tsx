@@ -4,12 +4,9 @@ import Image from "next/image";
 import { useState } from "react";
 
 const links = [
-  ["about", "About"],
-  ["techstack", "Skills"],
-  ["experience", "Experience"],
   ["projects", "Projects"],
-  ["education", "Education"],
-  ["certifications", "certifications"],
+  ["experience", "Experience"],
+  ["about", "About"],
   ["contact", "Contact"],
 ] as const;
 

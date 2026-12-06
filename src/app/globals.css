@@ -19,7 +19,7 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
 .section-pad { padding-block: clamp(4rem, 8vw, 7rem); }
 .section-kicker { color: #7bc8b4; font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: .75rem; letter-spacing: .04em; }
 .section-title { margin-top: .75rem; max-width: 46rem; color: #f3f1e9; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
-a:focus-visible, button:focus-visible { outline: 2px solid #b9e2d5; outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #a9e5d2; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

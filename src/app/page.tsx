@@ -16,9 +16,9 @@ export default function Home() {
     <main className="min-h-screen bg-[#101719]">
       <Navbar />
       <Header />
+      <Projects />
       <About />
       <TechStack />
-      <Projects />
       <Experience />
       <Education />
       <Certifications />

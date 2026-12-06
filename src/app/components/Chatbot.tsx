@@ -90,19 +90,22 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-16 right-0 w-80 sm:w-96 bg-slate-800 rounded-xl shadow-2xl border border-slate-700 overflow-hidden"
+            id="portfolio-chat-panel"
+            role="dialog"
+            aria-label="Portfolio chat"
+            className="absolute bottom-16 right-0 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-white/10 bg-[#192322] shadow-2xl"
           >
             {/* Chat Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-4">
+            <div className="border-b border-white/10 bg-[#192322] p-4">
               <h3 className="text-white font-semibold flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span className="h-2 w-2 rounded-full bg-[#a9e5d2]"></span>
                 Chat Assistant
               </h3>
-              <p className="text-blue-100 text-xs mt-1">Ask about skills, experience, or projects</p>
+              <p className="mt-1 text-xs text-[#b9c7c3]">Ask about skills, experience, or projects</p>
             </div>
 
             {/* Messages Container */}
-            <div className="h-80 overflow-y-auto p-4 space-y-4 bg-slate-900">
+            <div className="h-80 overflow-y-auto bg-[#101719] p-4 space-y-4">
               {messages.map((message) => (
                 <motion.div
                   key={message.id}
@@ -113,8 +116,8 @@ export default function Chatbot() {
                   <div
                     className={`max-w-[80%] rounded-2xl px-4 py-2 ${
                       message.role === 'user'
-                        ? 'bg-blue-600 text-white rounded-br-md'
-                        : 'bg-slate-700 text-slate-100 rounded-bl-md'
+                        ? 'bg-[#315a4e] text-white rounded-br-md'
+                        : 'bg-[#202927] text-slate-100 rounded-bl-md'
                     }`}
                   >
                     <p className="text-sm">{message.content}</p>
@@ -128,7 +131,7 @@ export default function Chatbot() {
                   animate={{ opacity: 1 }}
                   className="flex justify-start"
                 >
-                  <div className="bg-slate-700 rounded-2xl rounded-bl-md px-4 py-3">
+                  <div className="rounded-2xl rounded-bl-md bg-[#202927] px-4 py-3">
                     <div className="flex gap-1">
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
                       <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></span>
@@ -141,20 +144,21 @@ export default function Chatbot() {
             </div>
 
             {/* Input Form */}
-            <form onSubmit={handleSubmit} className="p-3 bg-slate-800 border-t border-slate-700">
+            <form onSubmit={handleSubmit} className="border-t border-white/10 bg-[#192322] p-3">
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type your message..."
-                  className="flex-1 bg-slate-700 text-white placeholder-slate-400 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  aria-label="Message Vaya’s portfolio assistant"
+                  className="flex-1 rounded-lg bg-[#101719] px-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#a9e5d2]"
                   disabled={isLoading}
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-600 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors"
+                  className="rounded-lg bg-[#a9e5d2] px-4 py-2 text-sm font-medium text-[#11251f] transition-colors hover:bg-[#c3efdf] disabled:bg-slate-600 disabled:text-white"
                 >
                   Send
                 </button>
@@ -166,13 +170,17 @@ export default function Chatbot() {
 
       {/* Floating Button */}
       <motion.button
+        type="button"
+        aria-label={isOpen ? 'Close portfolio chat' : 'Open portfolio chat'}
+        aria-expanded={isOpen}
+        aria-controls="portfolio-chat-panel"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors ${
+        className={`flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-colors ${
           isOpen
-            ? 'bg-red-500 hover:bg-red-600'
-            : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700'
+            ? 'bg-[#34423d] hover:bg-[#40514b]'
+            : 'bg-[#a9e5d2] hover:bg-[#c3efdf]'
         }`}
       >
         {isOpen ? (

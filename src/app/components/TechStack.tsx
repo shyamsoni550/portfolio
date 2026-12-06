@@ -1,7 +1,7 @@
 const techStack = {
   "Frontend": ["React", "Next.js", "TypeScript", "JavaScript"],
-  "Backend & APIs": ["Node.js", "Express", "Python", "REST APIs"],
-  "Data": ["MongoDB", "Mongoose", "MySQL"],
+  "Backend & APIs": ["Python", "FastAPI", "Pydantic", "REST APIs", "Node.js", "Express"],
+  "Data": ["PostgreSQL", "Supabase", "MongoDB", "Mongoose", "MySQL"],
   "Delivery & tools": ["GitHub", "Docker", "Postman"],
 };
 
